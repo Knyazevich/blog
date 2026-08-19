@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+permalink: /photos/index.html
+navKey: photos
+translationKey: photos
+pageScript: gallery
+eleventyComputed:
+  ogImage: "{{ photos.items[0].full.img.url if photos.items.length else '/assets/img/og-cover.png' }}"
+title: Фото
+description: Весною 2022 мені стрельнуло в голову, що я хочу знімати на плівку і з того часу я намагаюсь тримати камеру поряд і уважніше роздивлятись світ навколо.
+---
+{% include "partials/gallery.njk" %}

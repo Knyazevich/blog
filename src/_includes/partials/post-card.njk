@@ -1,6 +1,9 @@
+{#- The archive nests cards under a year heading; a tag page does not, so
+    the level is passed in rather than fixed. -#}
+{%- set level = cardLevel | default(4) -%}
 <article class="card">
   <a class="card__link" href="{{ post.url }}">
-    <h3 class="card__title">{{ post.data.title }}</h3>
+    <h{{ level }} class="card__title">{{ post.data.title }}</h{{ level }}>
   </a>
   <p class="card__meta">
     <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate(lang) }}</time>
@@ -12,7 +15,7 @@
   {%- endif %}
   {%- if post.data.tags %}
   <ul class="tags">
-    {%- for tag in post.data.tags %}{% if tag != 'posts' %}<li class="tag">{{ tag }}</li>{% endif %}{% endfor %}
+    {%- for tag in post.data.tags | topicTags %}<li class="tag"><a href="{{ tag | tagUrl(lang) }}">{{ tag | tagLabel(lang) }}</a></li>{% endfor %}
   </ul>
   {%- endif %}
 </article>

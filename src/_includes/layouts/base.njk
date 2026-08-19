@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>document.documentElement.classList.add("js");</script>
 
   <title>{% if title %}{{ title }} — {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
   <meta name="description" content="{{ description or i18n[lang].tagline }}">
@@ -10,7 +11,7 @@
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
   <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absoluteUrl(site.url) }}">
   {%- set other = 'en' if lang == 'uk' else 'uk' %}
-  {%- set otherUrl = collections.all | translationOf(translationKey, other) %}
+  {%- set otherUrl = translationUrl or collections.all | translationOf(translationKey, other) %}
   {%- if otherUrl %}
   <link rel="alternate" hreflang="{{ other }}" href="{{ otherUrl | absoluteUrl(site.url) }}">
   {%- endif %}
@@ -19,8 +20,13 @@
   <meta property="og:title" content="{{ title or site.name }}">
   <meta property="og:description" content="{{ description or i18n[lang].tagline }}">
   <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
-  <meta property="og:image" content="{{ '/assets/img/hog-icon.svg' | absoluteUrl(site.url) }}">
-  <meta name="twitter:card" content="summary">
+  {#- Social networks do not render SVG share images; ogImage lets a page
+      offer something better than the default card. -#}
+  <meta property="og:image" content="{{ (ogImage or '/assets/img/og-cover.png') | absoluteUrl(site.url) }}">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }}"
+        href="{{ ('/feed.xml' if lang == 'uk' else '/en/feed.xml') | absoluteUrl(site.url) }}">
 
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
@@ -29,6 +35,14 @@
   <a class="skip-link" href="#main">{{ i18n[lang].skipToContent }}</a>
 
   {% include "partials/header.njk" %}
+  <script>
+    (function () {
+      var hogs = document.querySelectorAll("[data-logo]");
+      if (hogs.length < 2) return;
+      var pick = Math.floor(Math.random() * hogs.length);
+      hogs.forEach(function (hog, index) { hog.hidden = index !== pick; });
+    })();
+  </script>
 
   <main id="main" class="site-main">
     {{ content | safe }}
@@ -37,5 +51,8 @@
   {% include "partials/footer.njk" %}
 
   <script src="/assets/js/copy-code.js" defer></script>
+  {%- if pageScript == 'gallery' %}
+  <script src="/assets/js/gallery.js" defer></script>
+  {%- endif %}
 </body>
 </html>

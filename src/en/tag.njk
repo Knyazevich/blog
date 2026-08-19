@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+pagination:
+  data: collections.tagsEn
+  size: 1
+  alias: tag
+  # Without this only the first tag page joins collections.all,
+  # and the sitemap lists one tag per language.
+  addAllPagesToCollections: true
+permalink: "/en/tag/{{ tag.slug }}/index.html"
+eleventyComputed:
+  title: "{{ tag.label }}"
+  description: "Posts tagged “{{ tag.label }}”."
+  translationKey: "tag-{{ tag.slug }}"
+  translationUrl: "{{ '/tag/' + tag.slug + '/' if collections.tagsUk | tagListHas(tag.slug) else '' }}"
+---
+{% include "partials/tag-page.njk" %}

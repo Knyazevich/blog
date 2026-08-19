@@ -1,0 +1,86 @@
+{#- Filter bar, masonry grid and lightbox skeleton.
+    Shared by src/uk/photos.njk and src/en/photos.njk. -#}
+<div class="wrap">
+  <header class="page-head">
+    <h1 class="page-head__title">{{ title }}</h1>
+    {%- if description %}
+    <p class="page-head__lede">{{ description }}</p>
+    <p class="page-head__lede">
+        {{ i18n[lang].gallery.disclaimer }} <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>.
+    </p>
+    {%- endif %}
+  </header>
+
+  {%- if photos.items.length %}
+  <div class="gallery-filter" role="group" aria-label="{{ i18n[lang].filterBy }}">
+    <button type="button" class="chip is-active" data-tag="" aria-pressed="true">
+      {{ i18n[lang].allPhotos }} <span class="chip__count">{{ photos.items.length }}</span>
+    </button>
+    {%- for tag in photos.tags %}
+    <button type="button" class="chip" data-tag="{{ tag.slug }}" aria-pressed="false">
+      {{ tag[lang] }} <span class="chip__count">{{ tag.count }}</span>
+    </button>
+    {%- endfor %}
+  </div>
+
+  <ul class="gallery-grid" id="gallery-grid">
+    {%- for group in photos.groups %}
+    {#- A spanning row rather than a wrapper: one container keeps the masonry
+        continuous when the script hides these to show a filtered view. -#}
+    <li class="gallery-year" role="presentation" data-year-row>
+      <h2 class="gallery-year__label">{{ group.year if group.year else i18n[lang].undated }}</h2>
+    </li>
+    {%- for photo in group.items %}
+    <li class="tile" data-slug="{{ photo.slug }}" data-tags="{{ photo.tags | join(' ') }}">
+      <a class="tile__link" href="{{ photo.full.img.url }}"
+         aria-label="{{ i18n[lang].openPhoto }}: {{ photo[lang].title }}">
+        <picture>
+          {%- for source in photo.thumb.sources %}
+          <source type="{{ source.type }}" srcset="{{ source.srcset }}" sizes="{{ photo.thumb.sizes }}">
+          {%- endfor %}
+          <img src="{{ photo.thumb.img.url }}" srcset="{{ photo.thumb.img.srcset }}"
+               sizes="{{ photo.thumb.sizes }}"
+               width="{{ photo.thumb.img.width }}" height="{{ photo.thumb.img.height }}"
+               alt="{{ photo[lang].title }}"
+               loading="{{ 'eager' if loop.first and group.year == photos.groups[0].year else 'lazy' }}" decoding="async">
+        </picture>
+        <span class="tile__caption">{{ photo[lang].title }}</span>
+      </a>
+    </li>
+    {%- endfor %}
+    {%- endfor %}
+  </ul>
+
+  <p class="gallery-none" id="gallery-none" hidden>{{ i18n[lang].noMatches }}</p>
+  <p class="visually-hidden" id="gallery-status" role="status" aria-live="polite"></p>
+  {%- else %}
+  <p class="empty">{{ i18n[lang].noPhotos }}</p>
+  {%- endif %}
+</div>
+
+{%- if photos.items.length %}
+<dialog class="lightbox" id="lightbox" aria-label="{{ i18n[lang].photoViewer }}">
+  <button type="button" class="lightbox__close" data-lightbox-close
+          aria-label="{{ i18n[lang].closePhoto }}">&times;</button>
+  <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev
+          aria-label="{{ i18n[lang].prevPhoto }}">&lsaquo;</button>
+  <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next
+          aria-label="{{ i18n[lang].nextPhoto }}">&rsaquo;</button>
+
+  <figure class="lightbox__figure">
+    <picture class="lightbox__picture" data-lightbox-picture></picture>
+    <figcaption class="lightbox__meta">
+      <h2 class="lightbox__title" data-lightbox-title></h2>
+      <p class="lightbox__desc" data-lightbox-description></p>
+      <p class="lightbox__exif" data-lightbox-exif></p>
+      <ul class="tags lightbox__tags" data-lightbox-tags></ul>
+      <p class="lightbox__position" data-lightbox-position></p>
+      {#- showModal makes the rest of the page inert, so the dialog needs its
+          own live region: the one in the grid would never be announced. -#}
+      <p class="visually-hidden" data-lightbox-announce role="status" aria-live="polite"></p>
+    </figcaption>
+  </figure>
+</dialog>
+
+<script type="application/json" id="gallery-data">{{ photos | galleryJson(lang, i18n[lang]) | safe }}</script>
+{%- endif %}

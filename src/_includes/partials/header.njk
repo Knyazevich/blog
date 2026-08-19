@@ -1,18 +1,23 @@
 {%- set other = 'en' if lang == 'uk' else 'uk' -%}
-{%- set otherUrl = collections.all | translationOf(translationKey, other) -%}
+{%- set otherUrl = translationUrl or collections.all | translationOf(translationKey, other) -%}
 
 <header class="site-header">
   <div class="wrap site-header__inner">
 
     <a class="logo" href="{{ site.langs[lang].home }}" aria-label="{{ site.name }}">
-      <span class="logo__mark">{% include "partials/hog-icon.svg" %}</span>
+      {#- Every variant ships; one is shown. Without JS it is the first. -#}
+      {%- for logo in logos %}
+      <span class="logo__mark" data-logo {% if not loop.first %}hidden{% endif %}>{% include "partials/hog/" + logo %}</span>
+      {%- endfor %}
       <span class="logo__word">FULLSTACK<br>GIBBERISH</span>
     </a>
 
     <nav class="nav" aria-label="{{ i18n[lang].nav.home }}">
       <a href="{{ site.langs[lang].home }}"
          {% if navKey == 'home' %}aria-current="page"{% endif %}>{{ i18n[lang].nav.home }}</a>
-      <a href="{{ '/pro-mene/' if lang == 'uk' else '/en/about/' }}"
+      <a href="{{ '/photos/' if lang == 'uk' else '/en/photos/' }}"
+         {% if navKey == 'photos' %}aria-current="page"{% endif %}>{{ i18n[lang].nav.photos }}</a>
+      <a href="{{ '/about/' if lang == 'uk' else '/en/about/' }}"
          {% if navKey == 'about' %}aria-current="page"{% endif %}>{{ i18n[lang].nav.about }}</a>
       <a href="{{ '/kontakty/' if lang == 'uk' else '/en/contact/' }}"
          {% if navKey == 'contact' %}aria-current="page"{% endif %}>{{ i18n[lang].nav.contact }}</a>

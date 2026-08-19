@@ -9,3 +9,5 @@ coverage/
 .phpunit.result.cache
 *.zip
 /.idea
+
+.superpowers/

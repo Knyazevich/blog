@@ -3,7 +3,7 @@ title: Як я зібрав цей блог на Eleventy
 description: Статичний сайт, два мови, нуль трекерів — і чому саме такий стек.
 date: 2026-08-19
 translationKey: launch
-tags: ["eleventy", "проєкти"]
+tags: ["eleventy", "projects"]
 ---
 
 Кожен розробник рано чи пізно пише пост про те, як він зробив свій блог.

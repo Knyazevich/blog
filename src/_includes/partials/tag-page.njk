@@ -1,0 +1,19 @@
+{#- One tag's posts. Shared by src/uk/tag.njk and src/en/tag.njk. -#}
+{%- set cardLevel = 2 -%}
+{%- set posts = (collections.postsUk if lang == 'uk' else collections.postsEn) | postsIn(lang) | postsWithTag(tag.slug) -%}
+
+<div class="wrap">
+  <header class="page-head">
+    <p class="page-head__back">
+      <a href="{{ site.langs[lang].home }}">{{ i18n[lang].backToBlog }}</a>
+    </p>
+    <h1 class="page-head__title">{{ tag.label }}</h1>
+    <p class="page-head__lede">{{ i18n[lang].taggedWith }} — {{ tag.count }}</p>
+  </header>
+
+  <div class="year__posts">
+    {%- for post in posts %}
+      {% include "partials/post-card.njk" %}
+    {%- endfor %}
+  </div>
+</div>

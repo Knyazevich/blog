@@ -4,14 +4,25 @@
 
 ## Running it
 
-The project needs Node 24+ (see `engines` in `package.json`):
+The project needs Node 24+ (see `engines` in `package.json`). There is an
+`.nvmrc`, so in this directory:
 
 ```bash
-nvm use 24
+nvm use                 # reads .nvmrc — do this first, every new terminal
 corepack pnpm install
 corepack pnpm start     # dev server with live reload
 corepack pnpm build     # one-off build into dist/
 ```
+
+**If you skip `nvm use`** the machine's default Node 18 answers instead, and
+pnpm dies before Eleventy ever starts:
+
+```
+TypeError [ERR_VM_DYNAMIC_IMPORT_CALLBACK_MISSING]: A dynamic import callback was not specified.
+```
+
+That is the toolchain, not the site. Run `nvm use` and try again. The same
+applies to `pnpm test`.
 
 ## Brand
 

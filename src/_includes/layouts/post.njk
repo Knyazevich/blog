@@ -26,7 +26,7 @@ layout: layouts/base.njk
 
     {%- if tags %}
     <ul class="tags">
-      {%- for tag in tags %}{% if tag != 'posts' %}<li class="tag">{{ tag }}</li>{% endif %}{% endfor %}
+      {%- for tag in tags | topicTags %}<li class="tag"><a href="{{ tag | tagUrl(lang) }}">{{ tag | tagLabel(lang) }}</a></li>{% endfor %}
     </ul>
     {%- endif %}
   </header>

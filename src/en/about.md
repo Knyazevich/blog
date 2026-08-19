@@ -19,7 +19,9 @@ I build: what I made, why I made it that way, and how it actually turned out.
 ## A few technical details
 
 This site is static, built with [Eleventy](https://www.11ty.dev/): no trackers,
-no cookies, no client-side JavaScript beyond the copy button on code blocks.
-The design follows the brandbook.
+no cookies. There is barely any client-side JavaScript — the copy button on code
+blocks, and the filtering and full-view on the [Photos](/en/photos/) page. Turn
+it off and the site still works; you just lose the filtering. The design follows
+the brandbook.
 
 > Want to discuss something or pitch an idea? [Get in touch](/en/contact/).

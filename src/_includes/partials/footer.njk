@@ -6,6 +6,7 @@
       <li><a href="{{ link.url }}" rel="me noopener">{{ link.label }}</a></li>
       {%- endfor %}
       <li><a href="mailto:{{ site.author.email }}">Email</a></li>
+      <li><a href="{{ '/feed.xml' if lang == 'uk' else '/en/feed.xml' }}">RSS</a></li>
     </ul>
     <p class="site-footer__copy">© {{ site.author.name }}, {{ site.name }}</p>
   </div>

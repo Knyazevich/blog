@@ -1,0 +1,27 @@
+---
+permalink: /en/feed.xml
+lang: en
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ site.name }}</title>
+    <link>{{ site.langs.en.home | absoluteUrl(site.url) }}</link>
+    <description>{{ i18n.en.tagline }}</description>
+    <language>{{ site.langs.en.htmlLang }}</language>
+    <atom:link href="{{ '/en/feed.xml' | absoluteUrl(site.url) }}" rel="self" type="application/rss+xml"/>
+{%- for post in collections.postsEn | reverse %}
+    <item>
+      <title>{{ post.data.title }}</title>
+      <link>{{ post.url | absoluteUrl(site.url) }}</link>
+      <guid isPermaLink="true">{{ post.url | absoluteUrl(site.url) }}</guid>
+      <pubDate>{{ post.date | rfc822 }}</pubDate>
+      {%- if post.data.description %}
+      <description>{{ post.data.description }}</description>
+      {%- endif %}
+      <content:encoded><![CDATA[{{ post.templateContent | absoluteContent(site.url) | safe }}]]></content:encoded>
+    </item>
+{%- endfor %}
+  </channel>
+</rss>
