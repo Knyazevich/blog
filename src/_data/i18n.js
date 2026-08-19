@@ -1,0 +1,46 @@
+/**
+ * UI strings. Access them in templates as `i18n[lang].key`, e.g.
+ *   {{ i18n[lang].readMore }}
+ */
+module.exports = {
+  uk: {
+    nav: { home: "Блог", about: "Про мене", contact: "Контакти" },
+    tagline: "Нотатки про проєкти, код і те, що з цього вийшло",
+    archive: "Архів",
+    allPosts: "Усі дописи",
+    latest: "Свіже",
+    readMore: "Читати далі",
+    backToBlog: "← Усі дописи",
+    noPosts: "Тут поки порожньо. Перший допис уже в дорозі.",
+    published: "Опубліковано",
+    updated: "Оновлено",
+    tags: "Теги",
+    copy: "Копіювати",
+    copied: "Скопійовано",
+    switchLang: "Читати англійською",
+    noTranslation: "Немає перекладу",
+    writeMe: "Напишіть мені",
+    footerNote: "Зроблено на Eleventy. Без трекерів і кукі.",
+    skipToContent: "Перейти до вмісту",
+  },
+  en: {
+    nav: { home: "Blog", about: "About", contact: "Contact" },
+    tagline: "Notes on projects, code, and how they turned out",
+    archive: "Archive",
+    allPosts: "All posts",
+    latest: "Latest",
+    readMore: "Read more",
+    backToBlog: "← All posts",
+    noPosts: "Nothing here yet. The first post is on its way.",
+    published: "Published",
+    updated: "Updated",
+    tags: "Tags",
+    copy: "Copy",
+    copied: "Copied",
+    switchLang: "Read in Ukrainian",
+    noTranslation: "No translation yet",
+    writeMe: "Drop me a line",
+    footerNote: "Built with Eleventy. No trackers, no cookies.",
+    skipToContent: "Skip to content",
+  },
+};

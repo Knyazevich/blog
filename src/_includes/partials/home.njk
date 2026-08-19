@@ -1,0 +1,27 @@
+{%- set sorted = posts | postsIn(lang) -%}
+
+<section class="hero wrap">
+  <h1 class="hero__title">{{ site.name }}</h1>
+  <p class="hero__tagline">
+    <span class="marker">{{ i18n[lang].tagline }}</span>
+  </p>
+</section>
+
+<section class="wrap archive">
+  <h2 class="section-title">{{ i18n[lang].archive }}</h2>
+
+  {%- if sorted.length == 0 %}
+  <p class="empty">{{ i18n[lang].noPosts }}</p>
+  {%- else %}
+    {%- for group in sorted | byYear %}
+    <section class="year">
+      <h3 class="year__label" aria-hidden="true">{{ group.year }}</h3>
+      <div class="year__posts">
+        {%- for post in group.posts %}
+          {% include "partials/post-card.njk" %}
+        {%- endfor %}
+      </div>
+    </section>
+    {%- endfor %}
+  {%- endif %}
+</section>

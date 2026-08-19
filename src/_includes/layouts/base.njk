@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ site.langs[lang].htmlLang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>{% if title %}{{ title }} — {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
+  <meta name="description" content="{{ description or i18n[lang].tagline }}">
+
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absoluteUrl(site.url) }}">
+  {%- set other = 'en' if lang == 'uk' else 'uk' %}
+  {%- set otherUrl = collections.all | translationOf(translationKey, other) %}
+  {%- if otherUrl %}
+  <link rel="alternate" hreflang="{{ other }}" href="{{ otherUrl | absoluteUrl(site.url) }}">
+  {%- endif %}
+
+  <meta property="og:type" content="{{ 'article' if layout == 'layouts/post.njk' else 'website' }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:description" content="{{ description or i18n[lang].tagline }}">
+  <meta property="og:url" content="{{ page.url | absoluteUrl(site.url) }}">
+  <meta property="og:image" content="{{ '/assets/img/hog-icon.svg' | absoluteUrl(site.url) }}">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">{{ i18n[lang].skipToContent }}</a>
+
+  {% include "partials/header.njk" %}
+
+  <main id="main" class="site-main">
+    {{ content | safe }}
+  </main>
+
+  {% include "partials/footer.njk" %}
+
+  <script src="/assets/js/copy-code.js" defer></script>
+</body>
+</html>

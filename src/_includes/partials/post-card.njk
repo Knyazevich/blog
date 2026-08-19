@@ -1,0 +1,18 @@
+<article class="card">
+  <a class="card__link" href="{{ post.url }}">
+    <h3 class="card__title">{{ post.data.title }}</h3>
+  </a>
+  <p class="card__meta">
+    <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate(lang) }}</time>
+    <span class="card__dot" aria-hidden="true">·</span>
+    <span>{{ post.templateContent | readingTime(lang) }}</span>
+  </p>
+  {%- if post.data.description %}
+  <p class="card__excerpt">{{ post.data.description }}</p>
+  {%- endif %}
+  {%- if post.data.tags %}
+  <ul class="tags">
+    {%- for tag in post.data.tags %}{% if tag != 'posts' %}<li class="tag">{{ tag }}</li>{% endif %}{% endfor %}
+  </ul>
+  {%- endif %}
+</article>

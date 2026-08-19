@@ -1,0 +1,30 @@
+{%- set other = 'en' if lang == 'uk' else 'uk' -%}
+{%- set otherUrl = collections.all | translationOf(translationKey, other) -%}
+
+<header class="site-header">
+  <div class="wrap site-header__inner">
+
+    <a class="logo" href="{{ site.langs[lang].home }}" aria-label="{{ site.name }}">
+      <span class="logo__mark">{% include "partials/hog-icon.svg" %}</span>
+      <span class="logo__word">FULLSTACK<br>GIBBERISH</span>
+    </a>
+
+    <nav class="nav" aria-label="{{ i18n[lang].nav.home }}">
+      <a href="{{ site.langs[lang].home }}"
+         {% if navKey == 'home' %}aria-current="page"{% endif %}>{{ i18n[lang].nav.home }}</a>
+      <a href="{{ '/pro-mene/' if lang == 'uk' else '/en/about/' }}"
+         {% if navKey == 'about' %}aria-current="page"{% endif %}>{{ i18n[lang].nav.about }}</a>
+      <a href="{{ '/kontakty/' if lang == 'uk' else '/en/contact/' }}"
+         {% if navKey == 'contact' %}aria-current="page"{% endif %}>{{ i18n[lang].nav.contact }}</a>
+
+      <span class="lang-switch">
+        {%- if otherUrl %}
+        <a href="{{ otherUrl }}" lang="{{ other }}" title="{{ i18n[lang].switchLang }}">{{ site.langs[other].label }}</a>
+        {%- else %}
+        <a href="{{ site.langs[other].home }}" lang="{{ other }}" title="{{ i18n[lang].noTranslation }}">{{ site.langs[other].label }}</a>
+        {%- endif %}
+      </span>
+    </nav>
+
+  </div>
+</header>

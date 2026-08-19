@@ -1,0 +1,42 @@
+---
+layout: layouts/base.njk
+---
+<article class="wrap prose-wrap">
+
+  <header class="page-head">
+    <p class="page-head__back">
+      <a href="{{ site.langs[lang].home }}">{{ i18n[lang].backToBlog }}</a>
+    </p>
+
+    <h1 class="page-head__title">{{ title }}</h1>
+
+    {%- if description %}
+    <p class="page-head__lede">{{ description }}</p>
+    {%- endif %}
+
+    <p class="page-head__meta">
+      <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate(lang) }}</time>
+      <span aria-hidden="true">·</span>
+      <span>{{ content | readingTime(lang) }}</span>
+      {%- if updated %}
+      <span aria-hidden="true">·</span>
+      <span>{{ i18n[lang].updated }} {{ updated | readableDate(lang) }}</span>
+      {%- endif %}
+    </p>
+
+    {%- if tags %}
+    <ul class="tags">
+      {%- for tag in tags %}{% if tag != 'posts' %}<li class="tag">{{ tag }}</li>{% endif %}{% endfor %}
+    </ul>
+    {%- endif %}
+  </header>
+
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+
+  <footer class="post-foot">
+    <a href="{{ site.langs[lang].home }}">{{ i18n[lang].backToBlog }}</a>
+  </footer>
+
+</article>

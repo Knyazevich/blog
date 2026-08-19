@@ -1,0 +1,11 @@
+dist/
+build/
+*.tsbuildinfo
+bin/.env
+node_modules/
+*/node_modules
+.DS_Store
+coverage/
+.phpunit.result.cache
+*.zip
+/.idea

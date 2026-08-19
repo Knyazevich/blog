@@ -1,0 +1,6 @@
+{
+  "layout": "layouts/post.njk",
+  "lang": "en",
+  "tags": ["posts"],
+  "permalink": "/en/blog/{{ page.fileSlug }}/index.html"
+}

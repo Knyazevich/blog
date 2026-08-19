@@ -1,0 +1,21 @@
+---
+layout: layouts/page.njk
+permalink: /en/contact/index.html
+navKey: contact
+translationKey: contact
+title: Contact
+description: Email is the fastest way to reach me.
+---
+<p>Write to me about collaboration, questions about a project, or just to say hi.
+I usually reply within a few days.</p>
+
+<p class="contact-primary">
+  <a class="button" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+</p>
+
+<h2>Elsewhere</h2>
+<ul class="contact-list">
+  {%- for link in site.social %}
+  <li><a href="{{ link.url }}" rel="me noopener">{{ link.label }}</a></li>
+  {%- endfor %}
+</ul>

@@ -1,0 +1,21 @@
+---
+layout: layouts/page.njk
+permalink: /kontakty/index.html
+navKey: contact
+translationKey: contact
+title: Контакти
+description: Найшвидший спосіб — електронною поштою.
+---
+<p>Пишіть про співпрацю, питання щодо проєктів або просто щоб привітатися.
+Відповідаю зазвичай протягом кількох днів.</p>
+
+<p class="contact-primary">
+  <a class="button" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+</p>
+
+<h2>Де мене ще знайти</h2>
+<ul class="contact-list">
+  {%- for link in site.social %}
+  <li><a href="{{ link.url }}" rel="me noopener">{{ link.label }}</a></li>
+  {%- endfor %}
+</ul>
